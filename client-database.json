@@ -1,0 +1,26 @@
+{
+  "clients": [
+    {
+      "id": 1,
+      "name": "String",
+      "birth": 2000,
+      "bio": "None",
+      "isDev": false,
+      "isDesigner": false,
+      "isManager": true,
+      "sex": "Male",
+      "height": 1.85
+    },
+    {
+      "id": 2,
+      "name": "Ryan",
+      "birth": "2008",
+      "bio": "Morto.",
+      "isDev": true,
+      "isDesigner": true,
+      "isManager": false,
+      "sex": "Não faço",
+      "height": 1.7
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+<div class="container-fluid mt-4">
+  <div class="row">
+
+    <div class="col-md-4">
+      <div class="display-4 mb-3" style="font-size: 2.5rem;">Cadastro</div>
+      <form [formGroup]="formGroupProduct" (ngSubmit)="save()">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="inputName" class="form-label">Nome</label>
+            <input formControlName="name" type="text" class="form-control" id="inputName" />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label for="inputBirth" class="form-label">Nascimento</label>
+            <select formControlName="birth" class="form-control" id="inputBirth">
+              <option *ngFor="let d of date" [value]="d">{{d}}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-12 mb-3">
+            <label for="inputBio" class="form-label">Biografia</label>
+            <textarea formControlName="bio" class="form-control" id="inputBio" rows="2"></textarea>
+          </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Ocupação</label> <br>
+
+          <div class="form-check">
+            <input formControlName="isDev" type="checkbox" class="form-check-input" id="checkDev" />
+            <label class="form-check-label" for="checkDev">Desenvolvedor</label>
+          </div>
+
+          <div class="form-check">
+            <input formControlName="isDesigner" type="checkbox" class="form-check-input" id="checkDesign" />
+            <label class="form-check-label" for="checkDesign">Designer</label>
+          </div>
+
+          <div class="form-check">
+            <input formControlName="isManager" type="checkbox" class="form-check-input" id="checkManager" />
+            <label class="form-check-label" for="checkManager">Gerente</label>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Sexo</label><br>
+            <div class="form-check">
+              <input formControlName="sex" class="form-check-input" type="radio" id="man" value="Man">
+              <label class="form-check-label" for="man">Masculino</label>
+            </div>
+            <div class="form-check">
+              <input formControlName="sex" class="form-check-input" type="radio" id="woman" value="Woman">
+              <label class="form-check-label" for="woman">Feminino</label>
+            </div>
+            <div class="form-check">
+              <input formControlName="sex" class="form-check-input" type="radio" id="dontdo" value="Não faço">
+              <label class="form-check-label" for="dontdo">Não faço</label>
+            </div>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label for="inputHeight" class="form-label">Altura (m)</label>
+            <input formControlName="height" type="number" step="0.01" class="form-control" id="inputHeight" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 mb-4">Salvar</button>
+      </form>
+    </div>
+
+    <div class="col-md-8">
+      <h5>Total de produtos: <span class="badge bg-secondary">{{ clients.length }}</span></h5>
+
+      <div class="table-responsive">
+        <table class="table table-striped mt-3">
+          <thead class="table-dark">
+            <tr>
+              <th scope="col">Nome</th>
+              <th scope="col">Nasc.</th>
+              <th scope="col">Bio</th>
+              <th scope="col">Ocupação</th>
+              <th scope="col">Sexo</th>
+              <th scope="col">Altura</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let c of clients">
+              <td>{{ c.name }}</td>
+              <td>{{ c.birth }}</td>
+              <td>{{ c.bio }}</td>
+
+              <td>
+                {{ c.isDev ? 'Desenvolvedor, ' : '' }}
+                {{ c.isDesigner ? 'Designer, ' : '' }}
+                {{ c.isManager ? 'Gerente.' : '' }}
+              </td>
+
+              <td>{{ c.sex }}</td>
+              <td>{{ c.height }}m</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
